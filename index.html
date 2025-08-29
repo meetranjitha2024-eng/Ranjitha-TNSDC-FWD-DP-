@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Student portfolio </title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Student Portfolio -Ranjitha</title>
+
+  <meta name="description" content="Student portfolio: projects, skills, resume and contact." />
+
+  <style>
+
+    :root{
+
+      --bg: #0b0d12;
+
+      --bg-soft: #121520;
+
+      --text: #e7e9ee;
+
+      --muted: #a9b0c0;
+
+      --accent: #6aa7ff;
+
+      --accent-2: #7ef0d8;
+
+      --card: #0f131d;
+
+      --border: #202738;
+
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+      --radius: 18px;
+
+      --maxw: 1080px;
+
+    }
+
+    /* Light mode (auto + toggleable) */
+
+    @media (prefers-color-scheme: light) {
+
+      :root{ --bg:#f7f9fc; --bg-soft:#ffffff; --text:#0b1020; --muted:#55607a; --card:#ffffff; --border:#dfe6ef; --shadow:0 10px 30px rgba(10,20,60,.08);}  
+
+    }
+
+    .light{ --bg:#f7f9fc; --bg-soft:#ffffff; --text:#0b1020; --muted:#55607a; --card:#ffffff; --border:#dfe6ef; --shadow:0 10px 30px rgba(10,20,60,.08);} 
+
+    html{scroll-behavior:smooth}
+
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--text)}
+
+    .container{max-width:var(--maxw); margin:auto; padding:24px}
+
+    header{position:sticky; top:0; backdrop-filter:saturate(180%) blur(12px); background:color-mix(in oklab, var(--bg) 75%, transparent); border-bottom:1px solid var(--border); z-index:40}
+
+    nav{display:flex; align-items:center; gap:16px; justify-content:space-between}
+
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+
+    .logo{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:var(--shadow)}
+
+    .nav-links a{color:var(--muted); text-decoration:none; padding:10px 12px; border-radius:12px}
+
+    .nav-links a:hover{background:var(--bg-soft); color:var(--text)}
+
+    .btn{appearance:none; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer}
+
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); border:none; color:#08131a}
+
+    .btn.icon{display:inline-flex; align-items:center; gap:8px}
+
+    /* Hero */
+
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:32px; padding:56px 0}
+
+    .hero h1{font-size:clamp(28px, 3.5vw, 44px); margin:0 0 12px}
+
+    .hero p{color:var(--muted); margin:0 0 24px; line-height:1.6}
+
+    .hero .cta{display:flex; gap:12px; flex-wrap:wrap}
+
+    .avatar{aspect-ratio:1/1; border-radius:24px; background: radial-gradient(120% 120% at 80% 0%, var(--accent) 0%, transparent 60%),
+
+             radial-gradient(120% 120% at 0% 80%, var(--accent-2) 0%, transparent 60%), var(--card);
+
+            border:1px solid var(--border); box-shadow:var(--shadow)}
+
+    /* Section */
+
+    section{padding:42px 0}
+
+    .section-title{font-size:22px; margin:0 0 16px}
+
+    .section-sub{color:var(--muted); margin:0 0 24px}
+
+    /* Cards grid */
+
+    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:18px}
+
+    .card{grid-column:span 6; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+
+    .card h3{margin:6px 0 8px; font-size:18px}
+
+    .card p{margin:0; color:var(--muted)}
+
+    .chip{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--border); margin:8px 6px 0 0; font-size:12px; color:var(--muted)}
+
+    /* Project card */
+
+    .project{display:flex; gap:16px}
+
+    .thumb{width:132px; height:92px; border-radius:14px; background:linear-gradient(135deg, #2a2f45, #15192b); border:1px solid var(--border)}
+
+    .links{display:flex; gap:10px; margin-top:12px}
+
+    /* About/Skills */
+
+    .about{display:grid; grid-template-columns: .8fr 1.2fr; gap:18px}
+
+    .list{display:flex; flex-wrap:wrap; gap:8px}
+
+    /* Resume */
+
+    .resume{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+
+    .timeline{position:relative}
+
+    .timeline::before{content:""; position:absolute; left:10px; top:8px; bottom:8px; width:2px; background:var(--border)}
+
+    .item{position:relative; padding-left:32px; margin-bottom:14px}
+
+    .item::before{content:""; position:absolute; left:4px; top:6px; width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+
+    .item h4{margin:0 0 4px; font-size:16px}
+
+    .item small{color:var(--muted)}
+
+    /* Contact */
+
+    form{display:grid; gap:12px}
+
+    input, textarea{padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text)}
+
+    textarea{min-height:120px; resize:vertical}
+
+    footer{padding:36px 0; color:var(--muted); border-top:1px solid var(--border)}
+
+    /* Responsiveness */
+
+    @media (max-width: 900px){
+
+      .hero{grid-template-columns:1fr;}
+
+      .about{grid-template-columns:1fr}
+
+      .resume{grid-template-columns:1fr}
+
+      .card{grid-column:span 12}
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="container">
+
+      <nav>
+
+        <div class="brand">
+
+          <div class="logo" aria-hidden="true"></div>
+
+          <span>RANJITHA</span>
+
+        </div>
+
+        <div class="nav-links">
+
+          <a href="#projects">Projects</a>
+
+          <a href="#about">About</a>
+
+          <a href="#resume">Resume</a>
+
+          <a href="#contact">Contact</a>
+
+          <button id="mode" class="btn" aria-label="Toggle color mode">🌙</button>
+
+        </div>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+      <div>
+
+        <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Ranjitha</span> — a Student Developer</h1>
+
+        <p>I build clean, accessible web apps and love solving real-world problems with code. I'm currently focused on HTML, CSS, JavaScript and basics of Python.</p>
+
+        <div class="cta">
+
+          <a class="btn primary icon" href="#projects"><span>🚀</span>View Projects</a>
+
+          <a class="btn icon" href="#contact"><span>✉️</span>Hire / Collaborate</a>
+
+          <a class="btn icon" href="resume.pdf" download><span>📄</span>Download Resume</a>
+
+        </div>
+
+      </div>
+
+      <div class="avatar" role="img" aria-label="Decorative avatar background"></div>
+
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+
+      <h2 class="section-title">Featured Projects</h2>
+
+      <p class="section-sub">A selection of my recent work. Each project includes a short description, tech stack, and links.</p>
+
+      <div class="grid">
+
+        <article class="card project">
+
+          <div class="thumb" aria-hidden="true"></div>
+
+          <div>
+
+            <h3>Campus Club Finder</h3>
+
+            <p>Search and join college clubs by interest, schedule, and events calendar.</p>
+
+            <div class="list">
+
+              <span class="chip">HTML</span>
+
+              <span class="chip">CSS</span>
+
+              <span class="chip">JS</span>
+
+            </div>
+
+            <div class="links">
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="card project">
+
+          <div class="thumb" aria-hidden="true"></div>
+
+          <div>
+
+            <h3>Notes App (PWA)</h3>
+
+            <p>Offline-first notes with tags and quick search. Works great on mobile.</p>
+
+            <div class="list">
+
+              <span class="chip">HTML</span>
+
+              <span class="chip">JS</span>
+
+              <span class="chip">IndexedDB</span>
+
+            </div>
+
+            <div class="links">
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="card project">
+
+          <div class="thumb" aria-hidden="true"></div>
+
+          <div>
+
+            <h3>Portfolio Generator</h3>
+
+            <p>CLI tool that converts a JSON file into a static portfolio site.</p>
+
+            <div class="list">
+
+              <span class="chip">Node</span>
+
+              <span class="chip">EJS</span>
+
+              <span class="chip">SCSS</span>
+
+            </div>
+
+            <div class="links">
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Docs</a>
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="card project">
+
+          <div class="thumb" aria-hidden="true"></div>
+
+          <div>
+
+            <h3>Quiz Master</h3>
+
+            <p>Timed quizzes with scoring, explanations and a leaderboard.</p>
+
+            <div class="list">
+
+              <span class="chip">HTML</span>
+
+              <span class="chip">JS</span>
+
+              <span class="chip">LocalStorage</span>
+
+            </div>
+
+            <div class="links">
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+
+              <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- About / Skills -->
+
+    <section id="about">
+
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about">
+
+        <article class="card">
+
+          <h3>Who I am</h3>
+
+          <p>I'm an undergraduate student passionate about web development and UI design. I enjoy building friendly, performant interfaces and learning by doing.</p>
+
+          <p>When I'm not coding, you'll find me sketching UI ideas or contributing to open-source issues labeled <em>good first issue</em>.</p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Skills</h3>
+
+          <div class="list">
+
+            <span class="chip">HTML5</span>
+
+            <span class="chip">CSS3</span>
+
+            <span class="chip">JavaScript</span>
+
+            <span class="chip">Responsive Design</span>
+
+            <span class="chip">Git & GitHub</span>
+
+            <span class="chip">Accessibility (a11y)</span>
+
+            <span class="chip">Python Basics</span>
+
+            <span class="chip">Figma</span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Resume -->
+
+    <section id="resume">
+
+      <h2 class="section-title">Resume</h2>
+
+      <p class="section-sub">Education & experience.</p>
+
+      <div class="resume">
+
+        <article class="card timeline">
+
+          <h3>Education</h3>
+
+          <div class="item">
+
+            <h4>B.Sc. in Computer Science</h4>
+
+            <small>XYZ College — 2023–2026</small>
+
+            <p style="color:var(--muted)">Subjects: Data Structures, DBMS, Web Development, OOP.</p>
+
+          </div>
+
+          <div class="item">
+
+            <h4>Higher Secondary</h4>
+
+            <small>ABC School — 2021–2023</small>
+
+            <p style="color:var(--muted)">Maths, Physics, Chemistry, Computer Science.</p>
+
+          </div>
+
+        </article>
+
+        <article class="card timeline">
+
+          <h3>Experience</h3>
+
+          <div class="item">
+
+            <h4>Web Dev Intern — Startup Name</h4>
+
+            <small>Jun 2025 – Aug 2025</small>
+
+            <p style="color:var(--muted)">Built responsive pages, fixed bugs, and improved Lighthouse scores by 20%.</p>
+
+          </div>
+
+          <div class="item">
+
+            <h4>Freelance UI Projects</h4>
+
+            <small>2024 – Present</small>
+
+            <p style="color:var(--muted)">Designed landing pages and converted Figma designs to HTML/CSS.</p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+      <h2 class="section-title">Contact</h2>
+
+      <p class="section-sub">Want to work together or have a question? Drop a message.</p>
+
+      <div class="grid">
+
+        <article class="card" style="grid-column:span 7">
+
+          <form name="contact" onsubmit="return handleSubmit(event)">
+
+            <label>
+
+              <span>Ranjitha</span><br />
+
+              <input name="name" required placeholder="Your full name" />
+
+            </label>
+
+            <label>
+
+              <span>Email</span><br />
+
+              <input name="email" type="email" required placeholder="you@example.com" />
+
+            </label>
+
+            <label>
+
+              <span>Message</span><br />
+
+              <textarea name="message" required placeholder="Tell me about your project or question..."></textarea>
+
+            </label>
+
+            <button class="btn primary" type="submit">Send message</button>
+
+            <p id="msg" role="status" style="margin:8px 0 0; color:var(--muted)"></p>
+
+          </form>
+
+        </article>
+
+        <article class="card" style="grid-column:span 5">
+
+          <h3>Also find me on</h3>
+
+          <p class="section-sub" style="margin:4px 0 10px">I post code, designs and tutorials here:</p>
+
+          <p>
+
+            <a class="btn icon" href="https://github.com/yourname" target="_blank" rel="noopener">🐙 GitHub</a>
+
+            <a class="btn icon" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">💼 LinkedIn</a>
+
+            <a class="btn icon" href="https://x.com/yourname" target="_blank" rel="noopener">𝕏 Twitter</a>
+
+          </p>
+
+          <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+
+          <p>Location: Your City, Country</p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="container">© <span id="year"></span> Ranjitha. All rights reserved.</div>
+
+  </footer>
+
+  <script>
+
+    // Dark/light toggle with localStorage remember
+
+    const modeBtn = document.getElementById('mode');
+
+    const applyMode = () => {
+
+      const m = localStorage.getItem('mode');
+
+      document.documentElement.classList.toggle('light', m === 'light');
+
+      modeBtn.textContent = m === 'light' ? '🌙' : '☀️';
+
+    };
+
+    modeBtn.addEventListener('click', () => {
+
+      const m = localStorage.getItem('mode') === 'light' ? 'dark' : 'light';
+
+      localStorage.setItem('mode', m);
+
+      applyMode();
+
+    });
+
+    applyMode();
+
+    // Contact form (demo only) — opens mailto link
+
+    function handleSubmit(e){
+
+      e.preventDefault();
+
+      const data = Object.fromEntries(new FormData(e.target).entries());
+
+      const subject = encodeURIComponent('Portfolio Contact from ' + data.name);
+
+      const body = encodeURIComponent(data.message + '\n\n— ' + data.name + ' (' + data.email + ')');
+
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('msg').textContent = 'Opening your email app…';
+
+      e.target.reset();
+
+      return false;
+
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+
+</html>
+
+I dropped a clean, single-file HTML portfolio template into the canvas for you. It’s fully responsive, has dark/light mode, sections for Projects, About, Resume, and Contact, and it’s easy to customize.
+
+Quick setup:
+
+Replace “Ranjitha”, links, and placeholder text.
+
+Add your resume.pdf to the same folder (the Download Resume button will work automatically).
+
+For each project card, paste your live demo and repo URLs.
+
+Update social links and email in the contact area.
+
+Want me to tailor it with your details (name, skills, 3–4 projects) or add extras like a blog section or a gallery?
+<!-- partial -->
+  
+</body>
+</html>
